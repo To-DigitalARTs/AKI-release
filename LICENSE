@@ -1,0 +1,110 @@
+Source-Available Evaluation License (SVEL)
+
+Copyright (c) 2026 Toshiyuki Uehara and Yoshiaki Takahashi. All rights reserved.
+
+【重要：本ライセンスの正文について】
+本ライセンスは日本語版を正文（法的に有効な本文）とします。本ファイル後半に記載された英語版は理解を助けるための参考訳であり、両者の間に解釈の相違が生じた場合は日本語版が優先されます。
+(Notice: The Japanese text below is the official and legally binding version of this License. The English text that follows is provided for reference only; in the event of any discrepancy, the Japanese version shall prevail.)
+
+======================================================================
+日本語版（正文 / Official Version）
+======================================================================
+
+【PoC（概念実証）に関するお知らせ】
+本ソフトウェアは、AKI Protocol のアーキテクチャおよび実現可能性を実証するための Proof of Concept（PoC）として公開されており、商用の完成品ではありません。実用化・製品化に向けた共同開発、システム統合、商用ライセンスのご相談を歓迎いたします。
+
+第1条（定義）
+1. 「本ソフトウェア」とは、本リポジトリおよび関連リリースにおいて提供される AKI Protocol のソースコード、ビルド済みバイナリ、実行ファイル、スクリプト、設定ファイル、および付随するドキュメント一式をいいます。
+2. 「権利者」とは、上記の著作権者（Toshiyuki Uehara および Yoshiaki Takahashi）をいいます。
+
+第2条（評価利用の許諾）
+権利者は、本ライセンスの条件を遵守することを前提として、利用者に対し、以下のいずれかの目的に限って本ソフトウェアを閲覧、ダウンロード、学習、および実行するための、限定的、非独占的、譲渡不可、かつ撤回可能な権利を許諾します。
+(1) 個人的または教育的な目的での利用
+(2) 企業・組織内における、非本番環境での技術評価および概念実証（PoC）テスト
+
+第3条（禁止事項）
+利用者は、権利者の事前の書面による明示的な許諾なく、以下の行為を行ってはなりません。
+(1) 本ソフトウェアまたはその派生物を、本番環境、実際の業務運用、商用マネージドサービス、ホステッド SaaS、または商用製品の一部として配備・利用すること。
+(2) 本ソフトウェアまたはその派生物を、第三者へ再配布、販売、サブライセンス、またはその他一切の方法で提供すること。
+(3) 適用法令により明示的に認められる範囲を除き、本ライセンスのもとで提供されるビルド済みバイナリに対してリバースエンジニアリング、逆コンパイル、逆アセンブル、その他ソースコードの解析を試みること。
+(4) 本ソフトウェアに含まれる著作権表示、商標表示、特許表示、または本ライセンス表示を削除・改変すること。
+
+第4条（特許権の不許諾 / 特許出願済）
+本ソフトウェアに実装された技術、アーキテクチャ、および手法の一部は、出願中または登録済の特許権の対象となっています。本ライセンスのいかなる規定も、明示・黙示または禁反言その他を問わず、権利者の特許権、特許出願、その他知的財産権に基づく実施権その他の権利を許諾するものではありません。商用利用、本番環境への導入、または共同開発を行う場合は、別途書面による契約を締結する必要があります。
+
+第5条（無保証および免責）
+本ソフトウェアは PoC であり、ファイルの物理消去（シュレッド処理）等の破壊的動作を含みます。評価・検証にあたっては、必ずテストデータまたは機密性のないダミーデータのみを使用してください。
+本ソフトウェアは「現状のまま（AS IS）」で提供され、商品性、特定目的への適合性、および第三者の権利非侵害を含め、明示的か黙示的かを問わず一切の保証を行いません。契約責任、不法行為責任その他いかなる法理論に基づく場合であっても、権利者は、本ソフトウェアの使用または使用不能から生じる一切の損害（データの消失やシステム障害を含むがこれらに限られない）について責任を負いません。
+
+第6条（準拠法およびお問い合わせ）
+本ライセンスは日本法に準拠し、日本法に従って解釈されるものとします。商用ライセンス、共同 PoC、実用化に向けたご相談は、以下までご連絡ください。
+- Email: dev [at] to-digitalarts.net
+- Web: https://www.to-digitalarts.net/contact/
+
+
+======================================================================
+English Version (Reference Translation)
+======================================================================
+
+Notice: Proof of Concept (PoC)
+This Software is released as a Proof of Concept (PoC) to demonstrate the
+architecture and feasibility of the AKI Protocol. It is not a finished
+commercial product. Licensor welcomes inquiries from individuals and
+organizations interested in collaborating toward production-grade
+development, integration, or commercial licensing.
+
+1. Definitions
+"Software" means the AKI Protocol software, including any source code,
+compiled binaries, executables, scripts, configuration files, and
+accompanying documentation provided in this repository or its associated
+releases.
+"Licensor" means the copyright holders listed above (Toshiyuki Uehara
+and Yoshiaki Takahashi).
+
+2. Grant of Evaluation Rights
+Subject to the terms of this License, Licensor grants you a limited,
+non-exclusive, non-transferable, revocable license to view, download,
+study, and run the Software solely for:
+(a) personal or educational purposes; or
+(b) internal, non-production technical evaluation and Proof of Concept
+    (PoC) testing within your organization.
+
+3. Restrictions
+Without the explicit prior written permission of Licensor, you may NOT:
+(a) deploy or use the Software or any derivative works in any production
+    environment, or for actual business operations, commercial managed
+    services, hosted SaaS, or proprietary products;
+(b) redistribute, sell, sublicense, or otherwise make the Software or
+    any derivative works available to any third party;
+(c) reverse engineer, decompile, disassemble, or attempt to derive the
+    source code from any compiled binaries provided under this License,
+    except to the extent expressly permitted by applicable law;
+(d) remove or alter any copyright, trademark, patent, or license notices
+    contained in the Software.
+
+4. No Patent License (Patent Pending)
+Certain technologies, architectures, and methods implemented in the
+Software are subject to pending or granted patent applications. Nothing
+in this License grants, by implication, estoppel, or otherwise, any
+license or right under any patent, patent application, or other
+intellectual property right of Licensor. Any commercial use, production
+deployment, or joint development requires a separate written agreement.
+
+5. Disclaimer of Warranty and Limitation of Liability
+BECAUSE THIS SOFTWARE IS A PROOF OF CONCEPT AND INCLUDES DESTRUCTIVE
+OPERATIONS (SUCH AS FILE SHREDDING), YOU MUST USE ONLY TEST OR
+NON-SENSITIVE DATA DURING EVALUATION.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+IN NO EVENT SHALL LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING
+FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE, INCLUDING ANY LOSS OF DATA OR SYSTEM DAMAGE.
+
+6. Governing Law & Contact
+This License shall be governed by and construed in accordance with the
+laws of Japan. For commercial licensing, joint PoC, or production
+collaboration inquiries, please contact:
+- Email: dev [at] to-digitalarts.net
+- Web: https://www.to-digitalarts.net/contact/

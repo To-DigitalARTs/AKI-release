@@ -1,0 +1,34 @@
+{
+  "_architecture_note_for_poc": {
+    "attachment_service_role": "Attachmentサービス(Port 8100)は中央インフラではなく、aki_app_clientの『Webフロントエンド拡張版（アカウント代行UI）』のPoC実装である。",
+    "identity_and_keys": "独立したエージェントとして振る舞うため、自身用の鍵（workspace_attachment/keys/）を保持し、これを使用してバックチャネル通信を行う。",
+    "mtls_boundary": {
+      "front_channel": "ブラウザ（外部ゲスト）からのアクセスを受け付けるため、Port 8100の受口はmTLSを要求しない（CERT_OPTIONAL または HTTPS）。",
+      "back_channel": "AKID/Reader等のコアインフラ（Port 8080/8090）と通信する際は、正当なエージェントとして厳格なmTLS（クライアント証明書提示）に従う。"
+    },
+    "ingress_mock_notice": "現状のIngress機能における別ワークスペースへの直接ファイル書き込みは、検証速度優先の『配達シミュレーション（手渡しのモック）』であり、本番環境ではAPIやS3等での受け渡しに置き換わる前提とする。"
+  },
+  "_comment": "Case 1 ワークスペース構成定義（デスクトップ・標準CUI検証用）",
+  "client_tools": [
+    "tool/aki_app_client.py",
+    "tool/inspect_keycase.py",
+    "tool/inspect_seal.py",
+    "tool/audit_escrow.py",
+    "tool/aki_curl.py"
+  ],
+  "_comment_client_tools": "setup_workspace.py により各 workspace_<user>/ 直下へ自己完結型ツールとして配備されるスクリプト一覧",
+  "actors": [
+    {"user_id": "auditor", "display_name": "監査官", "role": "writer", "_note": "システム監査用アクター"},
+    {"user_id": "attachment", "display_name": "代行者", "role": "holder", "_note": "代理執行アクター"},
+    {"user_id": "asada", "display_name": "浅田（Writer）", "role": "writer"},
+    {"user_id": "inoue", "display_name": "井上（Writer）", "role": "writer"},
+    {"user_id": "uchida", "display_name": "内田（Holder）", "role": "holder"},
+    {"user_id": "endou", "display_name": "遠藤（Verifier）", "role": "holder"},
+    {"user_id": "ooyabu", "display_name": "大藪（Revoked Test）", "role": "holder", "_note": "失効・防衛テスト用"}
+  ],
+  "dedicated_domains": {},
+  "disabled_actors": [
+    "ooyabu"
+  ],
+  "_comment_disabled": "初期セットアップ時に自動的に DISABLED ステータスを付与する対象"
+}

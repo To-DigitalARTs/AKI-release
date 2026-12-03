@@ -1,0 +1,30 @@
+services:
+  akid_service:
+    build:
+      context: ./akid_service
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./akid_service/keys:/app/akid_service/keys
+      - ./akid_service/data:/app/akid_service/data
+
+  reader_service:
+    build:
+      context: ./reader_service
+      dockerfile: Dockerfile
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./reader_service/keys:/app/reader_service/keys
+      - ./reader_service/data:/app/reader_service/data
+
+  attachment_service:
+    build:
+      context: ./attachment_service
+      dockerfile: Dockerfile
+    ports:
+      - "8100:8100"
+    volumes:
+      - ./attachment_service/keys:/app/attachment_service/keys
+      - ./attachment_service/data:/app/attachment_service/data
