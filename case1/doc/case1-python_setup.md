@@ -44,12 +44,12 @@
 
 Python 3.11、Git、Docker Compose が利用可能な状態であることを確認します。
 
-```powershell
+```bash
 # macOS (Homebrew) の例
 brew install git
 brew install python@3.11
 
-echo '$env:PATH="/opt/homebrew/bin:$PATH"' >> ~/.zshrc
+echo 'export PATH="/opt/homebrew/bin:$PATH"' >> ~/.zshrc
 source ~/.zshrc
 ```
 
@@ -69,7 +69,7 @@ source ~/.zshrc
 リポジトリをクローンし、Python 仮想環境`.venv`を構築して依存パッケージをインストールします。
 本検証環境は必ずこの仮想環境を有効にしてから実行してください。
 
-```powershell
+```bash
 # ./AKI
 source .venv/bin/activate
 ```
@@ -83,7 +83,7 @@ source .venv/bin/activate
 
 リポジトリの導入からの一連の流れを以下に紹介します。
 
-```powershell
+```bash
 # 1. クローンと移動
 git clone https://github.com/To-DigitalARTs/AKI.git
 
@@ -128,10 +128,10 @@ pip install -r ./requirements.txt
 
 commonライブラリのリグレッションを防ぐために、スモークテストを用意しています。
 
-```powershell
+```bash
 # ./case1
 # スモークテスト一式を実行
-test/test_common/run_smoke_tests
+python3 test/test_common/run_smoke_tests.py
 
 ======================================================================
  AKI Protocol: Running All Common Smoke Tests (6 Engines)
@@ -206,8 +206,8 @@ AKIの基本ツールとしての品質を保つために用意しました。
 
 #### 3-2-1. コアテスト
 
-```powershell
-test/test_integration/basic_scenario 
+```bash
+python3 test/test_integration/basic_scenario.py 
 
 ===========================================================================
  AKI Protocol: Core Basic Scenario Test (19 Phases) [mTLS Secured]
@@ -305,8 +305,8 @@ test/test_integration/basic_scenario
 
 #### 3-2-2. case1：E2EEテスト
 
-```powershell
-test/test_integration/case1_scenario 
+```bash
+python3 test/test_integration/case1_scenario.py 
 
 ===========================================================================
  AKI Protocol Case 1: Integrated Scenario Test (Multicast E2EE & Forensic) [mTLS Secured]
@@ -344,8 +344,8 @@ test/test_integration/case1_scenario
 
 #### 3-2-3. case1：ゲストユーザーテスト
 
-```powershell
-test/test_integration/case1_guest_integration
+```bash
+python3 test/test_integration/case1_guest_integration.py
 
 ===========================================================================
       AKI Protocol Case 1: Guest Integration & Kill-Switch Auto Test
@@ -402,7 +402,7 @@ Pythonは仮想環境上でないとパッケージの導入ができません�
 ##### `.zshrc`ファイル：
 
 ```zsh
-$env:PATH="/opt/homebrew/bin:$PATH"
+export PATH="/opt/homebrew/bin:$PATH"
 
 # ディレクトリ移動時に .venv を自動検出する安全な関数
 chpwd() {
@@ -437,12 +437,12 @@ chpwd
 AKI Protocol では、ログの過剰な肥大化を防ぎつつ、第三者検証と監査に必要なクリティカルパス（要所）を確実に捉えるため、環境変数（`AKI_CRYPTO_TRACE=1`, `AKI_TLS_TRACE=1`）とコード上の明示的なスコープ制御（コンテキストマネージャ）を組み合わせた設計を採用しています。
 現状のPoCでは、有効にすると、全てのAKI TLSのセッションでトレース情報が出力されます。
 
-- **暗号・封印コア (`aki_core`, `aki_seal`)**: 処理の起終点に `AKICryptoTrace.scope` を配置し、トランザクション単位（`TX#...`）でステップごとの暗号学的証跡を記録します。
-- **通信レイヤー (`aki_tls`)**: サーバー側の待ち受けおよびクライアント側のバックチャネル通信（`AKITracedSession`）において、使用証明書と信頼の起点（CA）をミリ秒単位のタイムスタンプ付きで一律フックします。
+- **暗号・封印コア (`aki_core.py`, `aki_seal.py`)**: 処理の起終点に `AKICryptoTrace.scope` を配置し、トランザクション単位（`TX#...`）でステップごとの暗号学的証跡を記録します。
+- **通信レイヤー (`aki_tls.py`)**: サーバー側の待ち受けおよびクライアント側のバックチャネル通信（`AKITracedSession`）において、使用証明書と信頼の起点（CA）をミリ秒単位のタイムスタンプ付きで一律フックします。
 
 
 
-#### 2. クライアント側（`aki_app_client`）におけるトレース適用方針
+#### 2. クライアント側（`aki_app_client.py`）におけるトレース適用方針
 
 
 
@@ -451,11 +451,11 @@ AKI Protocol では、ログの過剰な肥大化を防ぎつつ、第三者検�
 
 
 
-### 付録３. 実行境界における設定ファイル（aki_config / .json）の物理コピー運用について
+### 付録３. 実行境界における設定ファイル（aki_config.py / .json）の物理コピー運用について
 
 
 
-AKI Protocolの検証環境において、各ワークスペースやサービス境界へ `aki_config` および `aki_config.json` を配置する際、シンボリックリンクを使用せず「物理ファイルのコピー」を行う開発ルールを採用しています。
+AKI Protocolの検証環境において、各ワークスペースやサービス境界へ `aki_config.py` および `aki_config.json` を配置する際、シンボリックリンクを使用せず「物理ファイルのコピー」を行う開発ルールを採用しています。
 これには以下のアーキテクチャおよびインフラ上の明確な理由があります。
 
 1. **コンテナ・ポータビリティ（Docker互換性）**
@@ -467,7 +467,7 @@ AKI Protocolの検証環境において、各ワークスペースやサービ�
 4. **ゼロトラストに基づく物理的境界の分離**
    各アクターのワークスペースが設定ファイルの実体を個別に保持することで、「外部のローカルディレクトリ階層に一切依存しない」というゼロトラストの境界独立性を物理的にも担保しています。
 
-専用のコピーツールなどは設けず、初期化スクリプト（`setup_workspace`）による自動配布や、手動でのファイルコピーを前提としたシンプルな運用を標準としています。
+専用のコピーツールなどは設けず、初期化スクリプト（`setup_workspace.py`）による自動配布や、手動でのファイルコピーを前提としたシンプルな運用を標準としています。
 
 
 
@@ -484,10 +484,10 @@ AKI Protocolの検証環境において、各ワークスペースやサービ�
 
 
 
-#### 2. 実行空間とデータ空間の完全分離 (aki_config)
+#### 2. 実行空間とデータ空間の完全分離 (aki_config.py)
 
 - **解決策**: 
-  システム全体のパス解決を担う `aki_config` にて、用途に応じた2つの空間を定義し、各ツールに対して透過的にパスを供給する。
+  システム全体のパス解決を担う `aki_config.py` にて、用途に応じた2つの空間を定義し、各ツールに対して透過的にパスを供給する。
 
 - **実行空間 (Execution Space)**: 
   
@@ -503,7 +503,7 @@ AKI Protocolの検証環境において、各ワークスペースやサービ�
 
 #### 3. デプロイとブートストラップの明確な役割分担
 
-- **deploy_bin (CI/CD デプロイメント)**:
+- **deploy_bin.py (CI/CD デプロイメント)**:
   - 物理パスの泥臭い操作は行わず、「バイナリ専用の純粋な Dockerfile」を動的生成することに徹する。元のPythonソースコードへの依存を完全に断ち切る。
     
 - **setup_platform.exe (ホスト側ブートストラッパー)**:

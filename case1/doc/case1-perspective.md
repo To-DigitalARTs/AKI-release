@@ -179,7 +179,7 @@ AKI プロトコルは、基盤となる公証・暗号統治エンジンを一�
 |   - Zero-Disk Web Drag & Drop ビューア (RAM 完結プレビュー)                 |
 |   - 自身の鍵 (workspace_attachment/keys) を持つ独立クライアントとして動作   |
 |                                                                             |
-|  [監査ツール] audit_escrow                                               |
+|  [監査ツール] audit_escrow.py                                               |
 |   - 自身の鍵 (workspace_auditor/keys) を持つ独立した第三者検証エージェント  |
 +-----------------------------------------------------------------------------+
 ```
@@ -346,7 +346,7 @@ Attachment サービス（`workspace_attachment`）は、「平文を恒久的�
 | --------------------------- | ------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | **第 1 防壁: 論理認可**     | Reader サービス (PDP/PEP)      | アクター身元状態（ACTIVE / DELETED）、コンテナ有効期限（TTL）、開封上限回数、ライフサイクル（FREEZE） | **HTTP 403 Forbidden**（自律防衛トリガーによるローカルコンテナ物理抹消） |
 | **第 2 防壁: 暗号学的境界** | クライアント端末 (AKICore)     | `recipient_slots` 内の DEK 復号成否（AES-GCM 認証タグ一致検証） | **`InvalidTag` 復号失敗**（原本平文の復元を数学的に阻止）    |
-| **統治監査**                | 監査人端末 (`audit_escrow`) | `auditor_slot` による DEK 復元、原本ハッシュ照合、キーワード走査 | **Zero-Disk RAM 完結**（ディスク書き出し 0 バイトで監査レポート生成） |
+| **統治監査**                | 監査人端末 (`audit_escrow.py`) | `auditor_slot` による DEK 復元、原本ハッシュ照合、キーワード走査 | **Zero-Disk RAM 完結**（ディスク書き出し 0 バイトで監査レポート生成） |
 
 
 
@@ -382,8 +382,8 @@ Attachment サービス（`workspace_attachment`）は、「平文を恒久的�
 - **解決策:** 
   送信者（浅田）は 1 回の封印操作で共通暗号文本体を生成し、指定された受取人（内田・遠藤）の公開鍵スロットを並列構築します。受取人は各自の身元鍵で透過的に復号します。   
   
-  ```powershell
-  ./aki_app_client seal sample/contract.pdf --to uchida,endou --with-auditor
+  ```bash
+  python3 aki_app_client.py seal sample/contract.pdf --to uchida,endou --with-auditor
   ```
   
    
@@ -398,8 +398,8 @@ Attachment サービス（`workspace_attachment`）は、「平文を恒久的�
 - **解決策:**
   平文性を維持したまま、作成者署名と Reader 相互公証を外殻に打刻する `.sig` モードを採用します。   
   
-  ```powershell
-  ./aki_app_client seal sample/press_release.pdf --type sig
+  ```bash
+  python3 aki_app_client.py seal sample/press_release.pdf --type sig
   ```
 
 閲覧者は秘密鍵を持たずとも即座に閲覧でき、同時に発行元身元（AKID）の改ざん検知・存在証明を 100% 検証できます。 
@@ -427,8 +427,8 @@ Attachment サービス（`workspace_attachment`）は、「平文を恒久的�
 - **解決策:** 
   送信者の手元からライフサイクル破棄（`lifecycle delete`）を即時執行します。   
   
-  ```powershell
-  ./aki_app_client lifecycle delete sample/secret.pdf.seal --reason "Misdirected transmission"
+  ```bash
+  python3 aki_app_client.py lifecycle delete sample/secret.pdf.seal --reason "Misdirected transmission"
   ```
 
 誤送信相手（大藪）の端末が次回コンテナへ触れた瞬間に、受取先端末上でコンテナファイル自身がゼロ埋め上書き消去（Secure Shred）され、物理的に消滅します。
@@ -445,8 +445,8 @@ Attachment サービス（`workspace_attachment`）は、「平文を恒久的�
 - **解決策:** 
   コンテナ自体に開封上限回数（`--max-unseals`）および有効期限（`--ttl`）を埋め込み、超過時の自律消滅または一時凍結を強制します。期間延長要請があった場合、送信者は**ファイルの再配布を行うことなく**手元から動的延命（`renew`）を実行できます。   
   
-  ```powershell
-  ./aki_app_client seal sample/voucher.pdf --to endou --max-unseals 1 --defense-action delete
+  ```bash
+  python3 aki_app_client.py seal sample/voucher.pdf --to endou --max-unseals 1 --defense-action delete
   ```
   
    
@@ -459,8 +459,8 @@ Attachment サービス（`workspace_attachment`）は、「平文を恒久的�
 - **解決策:** 
   監査官（Auditor）の秘密鍵でエスクロースロットを RAM 復号し、機密キーワードを機械走査します。   
   
-  ```powershell
-  ./audit_escrow sample/secret.pdf.seal --auditor-key workspace_auditor/keys/private.pem --keywords "社外秘,極秘,MERCURY"   
+  ```bash
+  python3 audit_escrow.py sample/secret.pdf.seal --auditor-key workspace_auditor/keys/private.pem --keywords "社外秘,極秘,MERCURY"   
   ```
 
 ディスク書き出し 0 バイトで監査レポートを生成し、監査の執行事実を PairLog に連鎖公証します。 
@@ -520,3 +520,4 @@ Case 1 で確立された「3 階層モデル（身元・公証認可・業務�
 オフィスにおける日々の情報漏洩や誤送信を防ぐ実務プロトコルは、同一の暗号学的基盤の上に、個人の意思を有事や死後に至るまで確実に執行する「主権型終活・デジタル遺産（デジタル・エスクロー「Arca」）」への扉を開いています。   
 
 AKI プロトコルは、Case 1 によるエンタープライズ DX の実証を強固な足がかりとし、次なる Case において、より深遠な「個人のライフサイクルと意思決定の永続的保護」の実現へと進展していきます。   
+
