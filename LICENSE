@@ -1,4 +1,4 @@
-Source-Available Evaluation License (SVEL)
+AKI Evaluation License
 
 Copyright (c) 2026 Toshiyuki Uehara and Yoshiaki Takahashi. All rights reserved.
 
@@ -11,10 +11,10 @@ Copyright (c) 2026 Toshiyuki Uehara and Yoshiaki Takahashi. All rights reserved.
 ======================================================================
 
 【PoC（概念実証）に関するお知らせ】
-本ソフトウェアは、AKI Protocol のアーキテクチャおよび実現可能性を実証するための Proof of Concept（PoC）として公開されており、商用の完成品ではありません。実用化・製品化に向けた共同開発、システム統合、商用ライセンスのご相談を歓迎いたします。
+本ソフトウェアは、AKI（Asymmetric Key Infrastructure）のアーキテクチャおよび実現可能性を実証するための Proof of Concept（PoC）として公開されており、商用の完成品ではありません。実用化・製品化に向けた共同開発、システム統合、商用ライセンスのご相談を歓迎いたします。
 
 第1条（定義）
-1. 「本ソフトウェア」とは、本リポジトリおよび関連リリースにおいて提供される AKI Protocol のソースコード、ビルド済みバイナリ、実行ファイル、スクリプト、設定ファイル、および付随するドキュメント一式をいいます。
+1. 「本ソフトウェア」とは、本リポジトリおよび関連リリースにおいて提供される AKI のソースコード、ビルド済みバイナリ、実行ファイル、スクリプト、設定ファイル、および付随するドキュメント一式をいいます。
 2. 「権利者」とは、上記の著作権者（Toshiyuki Uehara および Yoshiaki Takahashi）をいいます。
 
 第2条（評価利用の許諾）
@@ -48,16 +48,15 @@ English Version (Reference Translation)
 
 Notice: Proof of Concept (PoC)
 This Software is released as a Proof of Concept (PoC) to demonstrate the
-architecture and feasibility of the AKI Protocol. It is not a finished
-commercial product. Licensor welcomes inquiries from individuals and
-organizations interested in collaborating toward production-grade
-development, integration, or commercial licensing.
+architecture and feasibility of AKI (Asymmetric Key Infrastructure). It is
+not a finished commercial product. Licensor welcomes inquiries from
+individuals and organizations interested in collaborating toward
+production-grade development, integration, or commercial licensing.
 
 1. Definitions
-"Software" means the AKI Protocol software, including any source code,
-compiled binaries, executables, scripts, configuration files, and
-accompanying documentation provided in this repository or its associated
-releases.
+"Software" means the AKI software, including any source code, compiled
+binaries, executables, scripts, configuration files, and accompanying
+documentation provided in this repository or its associated releases.
 "Licensor" means the copyright holders listed above (Toshiyuki Uehara
 and Yoshiaki Takahashi).
 

@@ -1,4 +1,4 @@
-# AKI Protocol (Case 1) Windows 11 セットアップガイド
+# AKI (Case 1) Windows 11 セットアップガイド
 
 
 
@@ -24,29 +24,17 @@
 
 - **OS**: Windows 11 (64-bit / x86_64)
 - **推奨シェル**: PowerShell（Windows ターミナル）
-- **管理者権限**: Git の導入方法によっては不要（ZIP 展開のみで検証可能）
+- **管理者権限**: Git の導入方法によっては不要
 
 
 
 ---
 
-## 2. パッケージの取得方法（2つの選択肢）
+## 2. パッケージの取得
 
 
 
-ご利用の環境・セキュリティポリシーに合わせて、いずれかの方法を選択してください。
-
-
-
-### 方法 A: Git を使用して取得（推奨）
-
-
-
-Git がインストールされている場合、またはコマンドラインで最新状態を追従したい場合の手順です。
-
-
-
-#### 2-1. Git の導入（未導入の場合）
+### 2-1. Git の導入（未導入の場合）
 
 
 
@@ -59,7 +47,7 @@ winget install --id Git.Git -e --source winget
 
 
 
-#### 2-2. リポジトリのクローン
+### 2-2. リポジトリのクローン
 
 
 
@@ -75,7 +63,7 @@ cd AKI-release\case1
 
 
 
-#### 2-3. リポジトリの更新
+### 2-3. リポジトリの更新
 
 以下のコマンドでリポジトリを更新します。
 
@@ -83,22 +71,6 @@ cd AKI-release\case1
 git fetch origin
 git reset --hard origin/main
 ```
-
-
-
-### 方法 B: ZIP アーカイブで手動取得（Git 不要）
-
-
-
-社内セキュリティ制限等で Git コマンドが利用できない場合は、ブラウザから直接ダウンロードしてご利用いただけます。
-
-1. GitHub リポジトリ（`https://github.com/To-DigitalARTs/AKI-release`）にアクセスします。
-2. 緑色の **[ <> Code ]** ボタンをクリックし、**[ Download ZIP ]** を選択します。
-3. ダウンロードした ZIP ファイルを任意のフォルダ（例: `C:\dev\AKI-release`）に展開します。
-4. PowerShell を開き、展開先の `case1` フォルダに移動します：
-   ```powershell
-   cd C:\dev\AKI-release\case1
-   ```
 
 
 
@@ -238,7 +210,7 @@ git config --global core.autocrlf false
 New-Item -ItemType Directory -Path "C:\dev" -Force
 Set-Location "C:\dev"
 
-# 4. AKI-bin（本体）をクローン
+# 4. AKI-release（本体）をクローン
 git clone https://github.com/To-DigitalARTs/AKI-release.git
 Set-Location "C:\dev\AKI-release"
 ```
