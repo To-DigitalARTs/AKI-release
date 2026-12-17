@@ -7,13 +7,13 @@
 >
 > ### Release Status (Staged Release)
 >
-> | Case       | Domain                                             | Status        |
-> | :--------- | :------------------------------------------------- | :------------ |
-> | **Case 1** | Enterprise Data Sovereignty (Post-PPAP Governance) | **Available** |
-> | **Case 2** | End-User Sovereignty (Zero-Disk Endpoints)         | Coming Soon   |
-> | **Case 3** | Digital Escrow (*Arca*)                            | Coming Soon   |
-> | **Case 4** | Privilege-Free Electronic Voting (*e-Voting*)      | Coming Soon   |
-> | **Case 5** | Passwordless Encrypted Vault (*Safe Vault*)        | Coming Soon   |
+> | Case       | Domain                                                      | Status      |
+> | :--------- | :---------------------------------------------------------- | :---------- |
+> | **Case 1** | Enterprise Data Sovereignty (Post-Encrypted-ZIP Governance) | Available   |
+> | **Case 2** | End-User Sovereignty (Zero-Disk Endpoints)                  | Coming Soon |
+> | **Case 3** | Digital Escrow (*Arca*)                                     | Coming Soon |
+> | **Case 4** | Privilege-Free Electronic Voting (*e-Voting*)               | Coming Soon |
+> | **Case 5** | Passwordless Encrypted Vault (*Safe Vault*)                 | Coming Soon |
 >
 > ### Documentation & Source Code Policy
 > - **Language:** To preserve architectural nuance and avoid misinterpretation, all detailed documentation and white papers in this repository are maintained in **Japanese as the canonical version**. Readers are encouraged to use AI translation tools as needed.
@@ -29,7 +29,7 @@
 
 > **「サービス提供者を過信せず、受給側からも検証できる」**
 >
->  —— 役割中心から情報中心へのパラダイムシフト。
+>  ——　役割中心から情報中心へのパラダイムシフト　—— 
 
 
 
