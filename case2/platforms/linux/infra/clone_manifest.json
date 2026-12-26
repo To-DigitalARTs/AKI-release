@@ -1,0 +1,39 @@
+{
+  "_comment": "Case 1 から Case 2 への資産同期・保護マニフェスト",
+  "_policy": "Case 2 固有ファイル（aki_config.json, docker-compose.yml, workspace_config.json, build_binaries.py, clean_case2.py, モバイル関連ツール群）は同期対象から除外し上書きを防止する",
+  "dirs": [
+    {
+      "source": "case1",
+      "src": "tool/sample",
+      "dst": "tool/sample",
+      "desc": "Sample Payload Files (PDFs)"
+    }
+  ],
+  "files": [
+    { "source": "case1", "src": "akid_service/akid_server.py",             "dst": "akid_service/akid_server.py" },
+    { "source": "case1", "src": "reader_service/reader_server.py",         "dst": "reader_service/reader_server.py" },
+    { "source": "case1", "src": "attachment_service/attachment_server.py", "dst": "attachment_service/attachment_server.py" },
+
+    { "source": "case1", "src": "infra/build_binaries.py",                 "dst": "infra/base_builder.py", "desc": "Base Builder Engine" },
+    { "source": "case1", "src": "infra/deploy_bin.py",                     "dst": "infra/deploy_bin.py" },
+    { "source": "case1", "src": "infra/setup_platform.py",                 "dst": "infra/setup_platform.py" },
+    { "source": "case1", "src": "infra/setup_tls_env.py",                  "dst": "infra/setup_tls_env.py" },
+    { "source": "case1", "src": "infra/setup_workspace.py",                "dst": "infra/setup_workspace.py" },
+    { "source": "case1", "src": "infra/add_account.py",                    "dst": "infra/add_account.py" },
+
+    { "source": "case1", "src": "tool/aki_app_client.py",                  "dst": "tool/aki_app_client.py" },
+    { "source": "case1", "src": "tool/inspect_seal.py",                    "dst": "tool/inspect_seal.py" },
+    { "source": "case1", "src": "tool/inspect_keycase.py",                 "dst": "tool/inspect_keycase.py" },
+    { "source": "case1", "src": "tool/audit_escrow.py",                    "dst": "tool/audit_escrow.py" },
+    { "source": "case1", "src": "tool/aki_curl.py",                        "dst": "tool/aki_curl.py" }
+  ],
+  "purge_targets": [
+    { "pattern": "workspace_*", "desc": "Dynamic User Workspaces" },
+    { "pattern": ".bridge_session.json", "desc": "Mobile Auth Bridge Ephemeral Session" },
+    { "pattern": "akid_service/data/*", "desc": "AKID DB & Logs" },
+    { "pattern": "akid_service/keys/*", "desc": "AKID Certs" },
+    { "pattern": "reader_service/data/*", "desc": "Reader DB & Logs" },
+    { "pattern": "reader_service/keys/*", "desc": "Reader Certs" },
+    { "pattern": "attachment_service/keys/*", "desc": "Attachment Certs" }
+  ]
+}
