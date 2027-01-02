@@ -1,0 +1,30 @@
+{
+  "_comment": "Case 3 (Arca) ワークスペース構成定義",
+  "client_tools": [
+    "tool/aki_app_client.py",
+    "tool/inspect_keycase.py",
+    "tool/inspect_seal.py",
+    "tool/audit_escrow.py",
+    "tool/aki_curl.py",
+    "tool/start_arca.py",
+    "tool/make_arca_ticket.py",
+    "tool/arca_tickets_bridge.py",
+    "tool/open_arca_client.py"
+  ],
+  "actors": [
+    {"user_id": "auditor",    "display_name": "監査官", "role": "writer"},
+    {"user_id": "attachment", "display_name": "代行者", "role": "holder"},
+    {"user_id": "asada",      "display_name": "浅田（遺言者）", "role": "writer"},
+    {"user_id": "inoue",      "display_name": "井上（エスクローエージェント）", "role": "holder"},
+    {"user_id": "uchida",     "display_name": "内田（公証人）", "role": "holder"},
+    {"user_id": "endou",      "display_name": "遠藤（親族A）", "role": "holder"},
+    {"user_id": "ooyabu",     "display_name": "大藪（親族B・非協力役）", "role": "holder"},
+    {"user_id": "lawyer",     "display_name": "顧問弁護士", "role": "holder"},
+    {"user_id": "trust",      "display_name": "信託機関", "role": "holder"}
+  ],
+  "dedicated_domains": {
+    "auditor": "reader_service/workspace_auditor",
+    "attachment": "attachment_service/workspace_attachment"
+  },
+  "disabled_actors": []
+}
