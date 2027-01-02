@@ -1,0 +1,30 @@
+{
+  "_comment": "Case 2 ワークスペース構成定義（モバイル認証ブリッジ・鍵移行検証用）",
+  "_policy": "各アクター端末に mobile_auth_client および migrate_to_mobile を配備し、ローカル端末完結でのセッション確立を行う",
+  "client_tools": [
+    "tool/aki_app_client.py",
+    "tool/mobile_auth_client.py",
+    "tool/mobile_auth_bridge.py",
+    "tool/migrate_to_mobile.py",
+    "tool/inspect_keycase.py",
+    "tool/inspect_seal.py",
+    "tool/audit_escrow.py",
+    "tool/aki_curl.py",
+    "tool/fetch_ingress.py",
+    "tool/chrome_extension_signer",
+    "tool/chrome_extension_verifier"
+  ],
+  "actors": [
+    {"user_id": "auditor", "display_name": "監査官", "role": "writer"},
+    {"user_id": "attachment", "display_name": "代行者", "role": "holder"},
+    {"user_id": "asada", "display_name": "浅田（Writer）", "role": "writer"},
+    {"user_id": "inoue", "display_name": "井上（Writer）", "role": "writer"},
+    {"user_id": "uchida", "display_name": "内田（Holder）", "role": "holder"},
+    {"user_id": "endou", "display_name": "遠藤（Verifier）", "role": "holder"},
+    {"user_id": "ooyabu", "display_name": "大藪（Revoked Test）", "role": "holder"}
+  ],
+  "dedicated_domains": {},
+  "disabled_actors": [
+    "ooyabu"
+  ]
+}

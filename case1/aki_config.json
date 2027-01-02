@@ -1,0 +1,17 @@
+{
+  "paths": {
+    "case_root": "case1",
+    "common_root": "common",
+    "infra_root": "case1/infra",
+    "tool_root": "case1/tool",
+    "test_root": "case1/test",
+    "integration_root": "case1/tool_integration"
+  },
+  "roles": {
+    "service": ["common_root", "case_root"],
+    "cui": ["common_root", "tool_root"],
+    "build": ["common_root", "case_root", "infra_root", "tool_root", "integration_root"],
+    "test": ["common_root", "case_root", "test_root"],
+    "integrate": ["common_root", "case_root", "integration_root", "tool_root"]
+  }
+}
