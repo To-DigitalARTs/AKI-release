@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "AKI Verifier (Case 2 Real-Time PoC)",
+  "version": "1.2.0",
+  "description": "Web版GmailおよびSNS上のAKI署名(.sig)をidentity_verifier_edge経由でリアルタイム検証します。",
+  "host_permissions": [
+    "http://127.0.0.1:8110/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*",
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "aki_verify.js",
+        "content.js"
+      ],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

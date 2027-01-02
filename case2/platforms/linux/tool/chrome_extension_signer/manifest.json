@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "AKI Signer (Case 2 Zero-Disk PoC)",
+  "version": "1.1.0",
+  "description": "mobile_auth_bridge経由でZero-Disk署名を実行し、Gmail作成画面へAKI署名ブロックを付与します。",
+  "host_permissions": [
+    "http://127.0.0.1:8008/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
