@@ -1,0 +1,38 @@
+{
+  "_comment": "Case 1 から Case 3 への資産同期・保護マニフェスト",
+  "_policy": "Case 3 独自のインフラ定義（Dockerfile, compose, workspace_config）は同期対象から除外し、Case 1 での上書きを防止する",
+  "dirs": [
+    {
+      "src": "tool/sample",
+      "dst": "tool/sample",
+      "desc": "Sample Payload Files (PDFs)"
+    }
+  ],
+  "files": [
+    { "src": "akid_service/akid_server.py",             "dst": "akid_service/akid_server.py" },
+    { "src": "reader_service/reader_server.py",         "dst": "reader_service/reader_server.py" },
+    { "src": "attachment_service/attachment_server.py", "dst": "attachment_service/attachment_server.py" },
+
+    { "src": "infra/build_binaries.py", "dst": "infra/base_builder.py", "desc": "Base Builder Engine" },
+    { "src": "infra/deploy_bin.py",     "dst": "infra/deploy_bin.py" },
+    { "src": "infra/setup_platform.py", "dst": "infra/setup_platform.py" },
+    { "src": "infra/setup_tls_env.py",  "dst": "infra/setup_tls_env.py" },
+    { "src": "infra/setup_workspace.py","dst": "infra/setup_workspace.py" },
+    { "src": "infra/add_account.py",    "dst": "infra/add_account.py" },
+    { "src": "tool/aki_app_client.py",  "dst": "tool/aki_app_client.py" },
+    { "src": "tool/inspect_seal.py",    "dst": "tool/inspect_seal.py" },
+    { "src": "tool/inspect_keycase.py", "dst": "tool/inspect_keycase.py" },
+    { "src": "tool/audit_escrow.py",    "dst": "tool/audit_escrow.py" } ,
+    { "src": "tool_integration/case1_basic_tools.py", "dst": "tool_integration/case1_basic_tools.py" },
+    { "src": "tool/aki_curl.py",        "dst": "tool/aki_curl.py", "desc": "mTLS Manual Test Helper" }
+  ],
+  "purge_targets": [
+    { "pattern": "workspace_*", "desc": "Dynamic User Workspaces & Arca Certificates" },
+    { "pattern": ".bridge_session.json", "desc": "Ephemeral Bridge Session" },
+    { "pattern": "akid_service/data/*", "desc": "AKID DB & Logs" },
+    { "pattern": "akid_service/keys/*", "desc": "AKID Certs" },
+    { "pattern": "reader_service/data/*", "desc": "Reader DB & Logs" },
+    { "pattern": "reader_service/keys/*", "desc": "Reader Certs" },
+    { "pattern": "attachment_service/keys/*", "desc": "Attachment Certs" }
+  ]
+}
